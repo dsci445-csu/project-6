@@ -1,0 +1,37 @@
+---
+title: "Demographic Logistic Regression: Schizophrenia vs Healthy"
+---
+
+```{r}
+library(tidymodels)
+
+data <- read.csv("datasets\\full_data\\EEGDataDemographicOnly.csv")
+case <- "Schizophrenia"
+data <- subset(data, specific.disorder %in% c(case, "Healthy control"))
+data$diagnosis <- factor(ifelse(data$specific.disorder == case, "case", "control"),
+                         levels = c("case", "control"))
+data$sex <- factor(data$sex)
+
+set.seed(42)
+folds <- vfold_cv(data, v = 10, strata = diagnosis)
+logistic_recipe <- recipe(diagnosis ~ sex + age + education + IQ, data = data) |>
+  step_impute_median(all_numeric_predictors())
+logistic_spec <- logistic_reg() |>
+  set_engine("glm") |>
+  set_mode("classification")
+logistic_workflow <- workflow() |>
+  add_recipe(logistic_recipe) |>
+  add_model(logistic_spec)
+
+results <- fit_resamples(logistic_workflow, folds,
+                         metrics = metric_set(accuracy, roc_auc, sens, spec),
+                         control = control_resamples(save_pred = TRUE))
+metrics <- collect_metrics(results)
+if (nrow(metrics) != 4 || any(metrics$n != 10)) {
+  print(collect_notes(results))
+  stop("Cross-validation did not complete all folds.")
+}
+collect_predictions(results) |>
+  conf_mat(truth = diagnosis, estimate = .pred_class)
+metrics
+```
