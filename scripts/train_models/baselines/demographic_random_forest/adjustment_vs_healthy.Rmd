@@ -1,0 +1,12 @@
+---
+title: "Demographic Random Forest: Adjustment Disorder vs Healthy"
+output: html_document
+---
+
+```{r}
+library(tidymodels)
+library(randomForest)
+
+data <- read.csv("datasets\\full_data\\EEGDataDemographicOnly.csv")
+
+```
