@@ -7,6 +7,6 @@ output: html_document
 library(tidymodels)
 library(randomForest)
 
-data <- read.csv("datasets\\full_data\\EEGDataDemographicOnly.csv")
+data <- read.csv("datasets/full_data/EEGDataDemographicOnly.csv")
 
 ```
