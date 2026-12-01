@@ -9,4 +9,44 @@ library(randomForest)
 
 data <- read.csv("datasets/full_data/EEGDataDemographicOnly.csv")
 
+case <- "Adjustment disorder"
+
+data <- subset(data, specific.disorder %in% c(case, "Healthy control"))
+
+data$diagnosis <- factor(
+  ifelse(data$specific.disorder == case, "case", "control"),
+  levels = c("case", "control")
+)
+
+data$sex <- factor(data$sex)
+
+set.seed(42)
+
+folds <- vfold_cv(data, v = 10, strata = diagnosis)
+
+rf_recipe <- recipe(
+  diagnosis ~ sex + age + education + IQ, data = data
+) |>
+  step_impute_median(all_numeric_predictors())
+
+rf_spec <- rand_forest(mtry = sqrt(.cols())) |>
+  set_engine("randomForest", importance = TRUE) |>
+  set_mode("classification")
+
+rf_workflow <- workflow()|>
+  add_recipe(rf_recipe) |>
+  add_model(rf_spec)
+
+results <- fit_resamples(
+  rf_workflow, folds,
+  metrics = metric_set(accuracy, roc_auc, sens, spec),
+  control = control_resamples(save_pred = TRUE)
+  )
+
+metrics <- collect_metrics(results)
+
+metrics
+
+collect_predictions(results) |>
+  conf_mat(truth = diagnosis, estimate = .pred_class)
 ```
