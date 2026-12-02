@@ -33,5 +33,10 @@ if (nrow(metrics) != 4 || any(metrics$n != 10)) {
 }
 collect_predictions(results) |>
   conf_mat(truth = diagnosis, estimate = .pred_class)
+plot_data <- collect_predictions(results) |>
+  count(actual = diagnosis, predicted = .pred_class, .drop = FALSE) |>
+  mutate(comparison = case, auc = filter(metrics, .metric == "roc_auc")$mean)
+dir.create("artifacts\\demographic_logistic", showWarnings = FALSE)
+write.csv(plot_data, "artifacts\\demographic_logistic\\schizophrenia.csv", row.names = FALSE)
 metrics
 ```
