@@ -7,13 +7,20 @@ data = read.csv("datasets\\train\\train_demographic.csv")
 test_data = read.csv("datasets\\test\\test_demographic.csv")
 head(data)
 data$main.disorder <- as.factor(data$main.disorder)
-test_data$main.disorder <- as.factor(test_data$main.disorder)
+test_data$main.disorder <- factor(test_data$main.disorder, levels = levels(data$main.disorder))
+
+for (column in c("age", "education", "IQ")) {
+  training_median <- median(data[[column]], na.rm = TRUE)
+  data[[column]][is.na(data[[column]])] <- training_median
+  test_data[[column]][is.na(test_data[[column]])] <- training_median
+}
 ```
 ```{r}
 library(tidymodels)
 library(discrim)
 library(yardstick)
 
+equal_priors <- rep(1 / nlevels(data$main.disorder), nlevels(data$main.disorder))
 
 lda_spec <- discrim_linear(engine = "MASS") |>
   set_engine("MASS", prior = equal_priors)
