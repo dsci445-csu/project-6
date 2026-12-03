@@ -7,7 +7,7 @@ output: html_document
 library(tidymodels)
 library(randomForest)
 
-data <- read.csv("datasets/full_data/EEGDataDemographicOnly.csv")
+data <- read.csv(here("datasets", "full_data", "EEGDataDemographicOnly.csv"))
 
 case <- "Bipolar disorder"
 
@@ -41,7 +41,7 @@ rf_workflow <- workflow()|>
 
 results <- fit_resamples(
   rf_workflow, folds,
-  metrics = metric_set(accuracy, roc_auc, sens, spec),
+  metrics = metric_set(accuracy, roc_auc, sens, specificity),
   control = control_resamples(save_pred = TRUE)
   )
 

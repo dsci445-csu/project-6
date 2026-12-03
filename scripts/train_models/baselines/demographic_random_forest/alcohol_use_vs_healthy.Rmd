@@ -5,9 +5,10 @@ output: html_document
 
 ```{r}
 library(tidymodels)
+library(here)
 library(randomForest)
 
-data <- read.csv("datasets/full_data/EEGDataDemographicOnly.csv")
+data <- read.csv(here("datasets", "full_data", "EEGDataDemographicOnly.csv"))
 
 case <- "Alcohol use disorder"
 
@@ -41,7 +42,7 @@ rf_workflow <- workflow()|>
 
 results <- fit_resamples(
   rf_workflow, folds,
-  metrics = metric_set(accuracy, roc_auc, sens, spec),
+  metrics = metric_set(accuracy, roc_auc, sens, specificity),
   control = control_resamples(save_pred = TRUE)
   )
 
