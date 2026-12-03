@@ -5,26 +5,35 @@ output:
     smaller: true
     widescreen: true
 ---
-pre {
-  font-size: 12px;
-  line-height: 1.15;
-  padding: 6px;
-  margin-bottom: 6px
-}
 
+<style>
+slides > slide pre {
+  font-size: 12px !important;
+  line-height: 1.15 !important;
+  padding: 6px !important;
+  margin-bottom: 6px !important;
+}
+slides > slide img {
+  max-height: 480px !important;
+  width: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+</style>
 
 ```{r setup, include=FALSE}
-options(width = 140)
+options(width = 150)
 project_root <- normalizePath("..")
 knitr::opts_knit$set(root.dir = project_root)
-knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, comment = NA)
 
-# Fix Windows backslashes in child scripts on Linux
 read.csv <- function(file, ...) {
   if (is.character(file)) file <- gsub("\\\\", "/", file)
   utils::read.csv(file, ...)
 }
+
 ```
+
 
 ```{r, echo=FALSE, results='asis'}
 files <- normalizePath(file.path(project_root, "scripts/train_models/baselines", c(
@@ -49,4 +58,18 @@ for (f in files) {
   cat("\n\n## ", slide_title, "\n\n", sep = "")
   cat(knitr::knit_child(f, quiet = TRUE), sep = "\n")
 }
+```
+
+
+## Results
+
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("../results/demographic_logistic/logistic_confusion_matrices.png", error = FALSE)
+```
+
+
+## Paper's Results
+
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comparison.png", error = FALSE)
 ```
