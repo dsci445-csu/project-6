@@ -31,16 +31,6 @@ knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comp
 knitr::include_graphics("../results/demographic_logistic/logistic_confusion_matrices.png")
 ```
 
-## Lasso Results
-
-```{r lasso-auc, echo=FALSE, out.width="100%", fig.cap="Cross-validated AUC: demographic Lasso compared with the paper."}
-knitr::include_graphics("../results/demographic_lasso/lasso_paper_auc_comparison.png")
-```
-
-```{r lasso-confusion, echo=FALSE, out.width="100%", fig.cap="Pooled cross-validated confusion matrices for demographic Lasso."}
-knitr::include_graphics("../results/demographic_lasso/lasso_confusion_matrices.png")
-```
-
 ## Random Forest
 
 (Talk about random forest)	
