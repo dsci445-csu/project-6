@@ -1,0 +1,8 @@
+Group,n,"Age (mean (SD), years)","Female (n, %)","Education (mean (SD), years)",IQ (mean (SD))
+Healthy control,95,25.7 (4.5),35 (36.8%),14.9 (2.1),116.2 (10.9)
+Schizophrenia,117,31.7 (12.1),52 (44.4%),12.8 (2.9),89.6 (17.5)
+Mood disorder,266,30.9 (12.7),115 (43.2%),13.3 (2.5),101.6 (15.7)
+Addictive disorder,186,29.6 (10.9),22 (11.8%),13.2 (2.5),103.9 (16.2)
+Anxiety disorder,107,29.0 (10.6),28 (26.2%),13.1 (2.4),98.3 (16.3)
+Trauma and stress related disorder,128,36.1 (13.8),84 (65.6%),13.6 (2.4),98.9 (15.9)
+Obsessive compulsive disorder,46,28.5 (9.8),8 (17.4%),13.9 (2.3),107.8 (15.2)
