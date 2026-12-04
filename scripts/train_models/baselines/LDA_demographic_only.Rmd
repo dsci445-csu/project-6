@@ -8,6 +8,7 @@ test_data = read.csv("datasets\\test\\test_demographic.csv")
 head(data)
 data$main.disorder <- as.factor(data$main.disorder)
 test_data$main.disorder <- factor(test_data$main.disorder, levels = levels(data$main.disorder))
+cv_data <- data
 
 for (column in c("age", "education", "IQ")) {
   training_median <- median(data[[column]], na.rm = TRUE)
@@ -29,6 +30,20 @@ lda_fit <- lda_spec |>
     fit( main.disorder ~ sex+age+education+IQ, data = data)
 
 lda_fit$fit
+```
+
+```{r}
+
+folds <- vfold_cv(cv_data, v = 10, strata = main.disorder)
+
+workflow() |>
+  add_model(lda_spec) |>
+  add_recipe(
+    recipe(main.disorder ~ sex + age + education + IQ, data = cv_data) |>
+      step_impute_median(all_numeric_predictors())
+  ) |>
+  fit_resamples(resamples = folds, metrics = metric_set(roc_auc, accuracy)) |>
+  collect_metrics()
 ```
 
 ```{r}
