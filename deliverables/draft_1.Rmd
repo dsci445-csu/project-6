@@ -1,5 +1,5 @@
 ---
-title: "Predicting Mental Disorders From Demographics (and maybe EEG?)"
+title: "The Importance of Baseline Models for EEG-Based Psychiatric Disorder Classification"
 output: 
   ioslides_presentation:
     smaller: true
@@ -33,6 +33,30 @@ read.csv <- function(file, ...) {
 }
 
 ```
+
+## Introduction
+
+## Prior Work: Predicting Psychiatric Disorders with EEG Data
+
+## The Dataset
+
+- 945 individuals from a single Korean medical center
+- Data for age, sex, education, IQ, disorder, and EEG data
+- Five categories of “main disorders,” and five categories of “specific disorders”
+- 1141 combinations of resting state frequency bands and electrode place
+
+## Demographic Binary Classification: Logistic Regression
+
+## Demographic Binary Classification: Random Forest
+
+## Demographic Multiclass Models: KNN
+
+## Demographic Multiclass Models: LDA
+
+## Conclusions
+
+## Future Work
+
 
 
 ```{r, echo=FALSE, results='asis'}
