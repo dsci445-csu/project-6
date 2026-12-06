@@ -1,0 +1,76 @@
+---
+title: "Elastic Net Regression: Bipolar Disorder vs Healthy"
+---
+
+```{r}
+library(tidymodels)
+library(here)
+library(glmnet)
+
+data <- read.csv(here("datasets", "full_data", "EEGDataDemographicOnly.csv"))
+
+case <- "Bipolar disorder"
+
+data <- subset(data, specific.disorder %in% c(case, "Healthy control"))
+
+data$diagnosis <- factor(
+  ifelse(data$specific.disorder == case, "case", "control"),
+  levels = c("case", "control")
+)
+
+data$sex <- factor(data$sex)
+
+set.seed(42)
+
+folds <- vfold_cv(data, v = 10, strata = diagnosis)
+
+en_recipe <- recipe(diagnosis ~ age + sex + education + IQ, data = data)|>
+  
+  step_impute_median(all_numeric_predictors()) |>
+  step_dummy(all_nominal_predictors()) |>
+  step_normalize(all_numeric_predictors())
+
+en_spec <- logistic_reg(penalty = tune(), mixture = tune()) |>
+  set_engine("glmnet") |>
+  set_mode("classification")
+
+en_workflow <- workflow() |>
+  add_recipe(en_recipe) |>
+  add_model(en_spec)
+
+grid <- tidyr:: crossing(
+  penalty = 10^seq(-4, 0, length.out = 15),
+  mixture = c(0, 0.25, 0.5, 0.75, 1)
+)
+
+tuned <- tune_grid(
+  en_workflow,,
+  resamples = folds,
+  grid = grid,
+  metrics = metric_set(accuracy, roc_auc, sens, spec),
+  control = control_grid(save_pred = TRUE)
+)
+
+best <- select_best(tuned, metric = "roc_auc")
+results <- collect_metrics(tuned) |>
+  dplyr::filter(penalty == best$penalty, mixture == best$mixture) |>
+  dplyr::select(.metric, mean)
+
+predictions <- collect_predictions(tuned, parameters = best)
+final_fit <- en_workflow |>
+  finalize_workflow(best) |>
+  fit(data = data)
+
+comparison_table <- predictions |> 
+  dplyr::count(actual = diagnosis, predicted = .pred_class, name = "n")|>
+  dplyr::mutate(
+    comparison = paste(case),
+    auc = results$mean[results$.metric == "roc_auc"]
+  ) |>
+  dplyr::select(actual, predicted, n, comparison, auc)
+
+print(best)
+print(results)
+print(comparison_table)
+  
+```
