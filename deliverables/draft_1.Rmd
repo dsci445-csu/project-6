@@ -54,6 +54,8 @@ read.csv <- function(file, ...) {
 ## Demographic Multiclass Models: LDA
 
 ## Conclusions
+- Demographics Account for a high amount of within-dataset predictive power for binary classification models
+- We cannot claim to have found true associations between demographics and psychiatric disorders based only on one dataset
 
 ## Takeaways 
 - Baselines are important!
