@@ -55,6 +55,11 @@ read.csv <- function(file, ...) {
 
 ## Conclusions
 
+## Takeaways 
+- Baselines are important!
+- Binary Classification Doesn't Neccesarily Generalize to Multiclass
+
+
 ## Future Work
 
 
