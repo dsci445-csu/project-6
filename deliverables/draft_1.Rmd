@@ -48,7 +48,12 @@ files <- normalizePath(file.path(project_root, "scripts/train_models/baselines",
   "demographic_random_forest/alcohol_use_vs_healthy.Rmd",
   "demographic_random_forest/bipolar_vs_healthy.Rmd",
   "demographic_random_forest/ptsd_vs_healthy.Rmd",
-  "demographic_random_forest/schizophrenia_vs_healthy.Rmd"
+  "demographic_random_forest/schizophrenia_vs_healthy.Rmd",
+  "demographic_elastic_net/adjustment_vs_healthy.Rmd",
+  "demographic_elastic_net/alcohol_use_vs_healthy.Rmd",
+  "demographic_elastic_net/bipolar_vs_healthy.Rmd",
+  "demographic_elastic_net/ptsd_vs_healthy.Rmd",
+  "demographic_elastic_net/schizophrenia_vs_healthy.Rmd"
 )))
 
 for (f in files) {
