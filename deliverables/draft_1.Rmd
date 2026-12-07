@@ -45,6 +45,11 @@ read.csv <- function(file, ...) {
 - Five categories of “main disorders,” and five categories of “specific disorders”
 - 1141 combinations of resting state frequency bands and electrode place
 
+## Class Imbalances and Demographic Trends 
+- The majority disorder class, mood disorders, account for 28% of observations
+- The healthy control group is younger on average 
+- (more trends)
+
 ## Demographic Binary Classification: Logistic Regression
 
 ## Demographic Binary Classification: Random Forest
@@ -54,6 +59,13 @@ read.csv <- function(file, ...) {
 ## Demographic Multiclass Models: LDA
 
 ## Conclusions
+- Demographics Account for a high amount of within-dataset predictive power for binary classification models
+- We cannot claim to have found true associations between demographics and psychiatric disorders based only on one dataset
+
+## Takeaways 
+- Baselines are important!
+- Binary Classification Doesn't Neccesarily Generalize to Multiclass
+
 
 ## Future Work
 
