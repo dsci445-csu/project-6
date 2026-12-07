@@ -49,6 +49,10 @@ slides > slide img {
 - The majority disorder class, mood disorders, account for 28% of observations
 - The healthy control group is younger on average 
 
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("dataset_overview.png", error = FALSE)
+```
+
 
 ## Demographic Binary Classification: Logistic Regression
 
