@@ -48,6 +48,11 @@ knitr::include_graphics("dataset_overview.png", error = FALSE)
 - Reported 10-fold cross validated AUC
 - Best models are ElasticNet, seperating a disorder from a healthy baseline
 
+##
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
+```
+
 ## Demographic Binary Classification: Logistic Regression
 
 - We chose the 5 best models from the paper to train a baseline on
