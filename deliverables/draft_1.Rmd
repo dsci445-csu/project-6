@@ -95,7 +95,7 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_au
 
 
 
-```{r, echo=FALSE, results='asis'}
+```{r eval=FALSE, include=FALSE, results='asis'}
 files <- normalizePath(file.path(project_root, "scripts/train_models/baselines", c(
   "KNN_demographic_only.Rmd",
   "LDA_demographic_only.Rmd",
