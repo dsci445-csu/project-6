@@ -27,8 +27,8 @@ slides > slide img {
 ## Introduction
 
 - Core question: Can ML methods be used to classify psychiatric disorders based on EEG data
-- Park et. al establishes a data-set, and reports high accuracy for binary classification models trained on EEG data, demographic information, and IQ
-- First, we train demographic only baseline models to compare to the 5 best performing models reported in the paper
+- Park et. al establishes reports high accuracy for binary classification models 
+- First We train demographic only baseline models to compare to the 5 best performing models reported in the paper
 - Next, we train 2 multi-class demographic only models to serve as baselines for future work.
 
 ## The Dataset (Park, et al)
@@ -38,21 +38,15 @@ slides > slide img {
 - Frequency bands for five minutes of resting state EEG data from 19 electrode locations (1141 combinations )
 - Categorical Variable for Psychiatric Disorder
 
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("dataset_overview.png", error = FALSE)
+```
 
 ## Prior Work: Predicting Psychiatric Disorders with EEG Data
 - Trained binary classification models on pairs of classes (SVM, Random Forest, ElasticNet)
 - Included age, sex, and education. Trained models with and without IQ.
 - Reported 10-fold cross validated AUC
 - Best models are ElasticNet, seperating a disorder from a healthy baseline
-
-## Class Imbalances and Demographic Trends 
-- The majority disorder class, mood disorders, account for 28% of observations
-- The healthy control group is younger on average 
-
-```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics("dataset_overview.png", error = FALSE)
-```
-
 
 ## Demographic Binary Classification: Logistic Regression
 
