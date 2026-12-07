@@ -50,11 +50,12 @@ knitr::include_graphics("dataset_overview.png", error = FALSE)
 
 ## Demographic Binary Classification: Logistic Regression
 
-- We chose the 5 best models from the paper to train a baseline on,
-- One model trained per disorder.
+- We chose the 5 best models from the paper to train a baseline on
+- One model trained per disorder, vs a healthy baseline
+- Predictors Included: Age, Sex, Education, IQ
 
 
-```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
 knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comparison.png", error = FALSE)
 ```
 ## Demographic Binary Classification: Random Forest
