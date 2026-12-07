@@ -1,9 +1,10 @@
 ---
 title: "The Importance of Baseline Models for EEG-Based Psychiatric Disorder Classification"
-output: 
+output:
   ioslides_presentation:
     smaller: true
     widescreen: true
+  slidy_presentation: default
 ---
 
 <style>
@@ -21,43 +22,47 @@ slides > slide img {
 }
 </style>
 
-```{r setup, include=FALSE}
-options(width = 150)
-project_root <- normalizePath("..")
-knitr::opts_knit$set(root.dir = project_root)
-knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, comment = NA)
 
-read.csv <- function(file, ...) {
-  if (is.character(file)) file <- gsub("\\\\", "/", file)
-  utils::read.csv(file, ...)
-}
-
-```
 
 ## Introduction
 
-## Prior Work: Predicting Psychiatric Disorders with EEG Data
+- Core question: Can ML methods be used to classify psychiatric disorders based on EEG data
+- Park et. al establishes reports high accuracy for binary classification models 
+- First We train demographic only baseline models to compare to the 5 best performing models reported in the paper
+- Next, we train 2 multi-class demographic only models to serve as baselines for future work.
 
+## The Dataset (Park, et al)
+
+- 945 adult individual from a single Korean medical center
+- Data for age, sex, education, IQ, disorder
+- Frequency bands for five minutes of resting state EEG data from 19 electrode locations (1141 combinations )
+- Categorical Variable for Psychiatric Disorder
+
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("dataset_overview.png", error = FALSE)
+```
+
+## Prior Work: Predicting Psychiatric Disorders with EEG Data
+- Trained binary classification models on pairs of classes (SVM, Random Forest, ElasticNet)
+- Included age, sex, and education. Trained models with and without IQ.
+- Reported 10-fold cross validated AUC
+- Best models are ElasticNet, seperating a disorder from a healthy baseline
+- Did not report any baseline models with only demographic information
+
+##
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
 knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
 ```
 
-## The Dataset
-
-- 945 individuals from a single Korean medical center
-- Data for age, sex, education, IQ, disorder, and EEG data
-- Five categories of “main disorders,” and five categories of “specific disorders”
-- 1141 combinations of resting state frequency bands and electrode place
-
-## Class Imbalances and Demographic Trends 
-- The majority disorder class, mood disorders, account for 28% of observations
-- The healthy control group is younger on average 
-- (more trends)
-
 ## Demographic Binary Classification: Logistic Regression
+- Chose the 5 best AUC models from the paper to train a baseline on
+- One model trained per disorder, vs a healthy control
+- Predictors Included: Age, Sex, Education, IQ
 
 
-
+```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
+knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comparison.png", error = FALSE)
+```
 ## Demographic Binary Classification: Random Forest
 
 ## Demographic Multiclass Models: Elastic Net
@@ -88,11 +93,12 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_au
 
 ## Takeaways 
 - Baselines are important!
-- Binary Classification Doesn't Neccesarily Generalize to Multiclass
+- Binary Classification Doesn't Necessarily Generalize to Multiclass
 
 
 ## Future Work
 
+<<<<<<< HEAD
 
 
 ```{r eval=FALSE, include=FALSE, results='asis'}
@@ -138,3 +144,5 @@ knitr::include_graphics("../results/demographic_logistic/logistic_confusion_matr
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
 knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comparison.png", error = FALSE)
 ```
+=======
+>>>>>>> 4e5399cb236e8512e39332daf44d7ad66bf13483
