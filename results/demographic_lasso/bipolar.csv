@@ -1,5 +1,0 @@
-"actual","predicted","n","comparison","auc"
-"case","case",44,"Bipolar disorder",0.798888888888889
-"case","control",23,"Bipolar disorder",0.798888888888889
-"control","case",15,"Bipolar disorder",0.798888888888889
-"control","control",80,"Bipolar disorder",0.798888888888889

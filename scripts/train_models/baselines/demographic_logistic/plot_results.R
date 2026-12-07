@@ -1,7 +1,7 @@
 library(tidymodels)
 
 files <- c("adjustment.csv", "alcohol_use.csv", "bipolar.csv", "ptsd.csv", "schizophrenia.csv")
-matrices <- bind_rows(lapply(file.path("artifacts", "demographic_logistic", files), read.csv))
+matrices <- bind_rows(lapply(file.path("results", "demographic_logistic", files), read.csv))
 
 plot <- ggplot(matrices, aes(predicted, actual, fill = n)) +
   geom_tile(color = "white") +

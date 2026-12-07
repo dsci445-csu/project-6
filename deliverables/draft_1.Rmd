@@ -38,6 +38,10 @@ read.csv <- function(file, ...) {
 
 ## Prior Work: Predicting Psychiatric Disorders with EEG Data
 
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
+```
+
 ## The Dataset
 
 - 945 individuals from a single Korean medical center
@@ -51,6 +55,8 @@ read.csv <- function(file, ...) {
 - (more trends)
 
 ## Demographic Binary Classification: Logistic Regression
+
+
 
 ## Demographic Binary Classification: Random Forest
 

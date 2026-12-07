@@ -35,8 +35,11 @@ collect_predictions(results) |>
   conf_mat(truth = diagnosis, estimate = .pred_class)
 plot_data <- collect_predictions(results) |>
   count(actual = diagnosis, predicted = .pred_class, .drop = FALSE) |>
-  mutate(comparison = case, auc = filter(metrics, .metric == "roc_auc")$mean)
-dir.create("artifacts\\demographic_logistic", showWarnings = FALSE)
-write.csv(plot_data, "artifacts\\demographic_logistic\\schizophrenia.csv", row.names = FALSE)
+  mutate(comparison = case,
+         auc = filter(metrics, .metric == "roc_auc")$mean,
+         sensitivity = filter(metrics, .metric == "sens")$mean,
+         specificity = filter(metrics, .metric == "spec")$mean)
+dir.create("results\\demographic_logistic", showWarnings = FALSE, recursive = TRUE)
+write.csv(plot_data, "results\\demographic_logistic\\schizophrenia.csv", row.names = FALSE)
 metrics
 ```

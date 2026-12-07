@@ -1,5 +1,5 @@
-"actual","predicted","n","comparison","auc"
-"case","case",45,"Bipolar disorder",0.810740740740741
-"case","control",22,"Bipolar disorder",0.810740740740741
-"control","case",13,"Bipolar disorder",0.810740740740741
-"control","control",82,"Bipolar disorder",0.810740740740741
+"actual","predicted","n","comparison","auc","sensitivity","specificity"
+"case","case",45,"Bipolar disorder",0.810740740740741,0.671428571428571,0.864444444444444
+"case","control",22,"Bipolar disorder",0.810740740740741,0.671428571428571,0.864444444444444
+"control","case",13,"Bipolar disorder",0.810740740740741,0.671428571428571,0.864444444444444
+"control","control",82,"Bipolar disorder",0.810740740740741,0.671428571428571,0.864444444444444
