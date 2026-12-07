@@ -19,58 +19,31 @@ data$diagnosis <- factor(
 
 data$sex <- factor(data$sex)
 
-set.seed(42)
+source(here("scripts", "train_models", "baselines", "demographic_elastic_net", "cross_validate_elastic_net.R"))
 
-folds <- vfold_cv(data, v = 10, strata = diagnosis)
+results <- cross_validate_elastic_net(data)
 
-en_recipe <- recipe(diagnosis ~ age + sex + education + IQ, data = data)|>
-  
-  step_impute_median(all_numeric_predictors()) |>
-  step_dummy(all_nominal_predictors()) |>
-  step_normalize(all_numeric_predictors())
+results$metrics
+results$parameters
 
-en_spec <- logistic_reg(penalty = tune(), mixture = tune()) |>
-  set_engine("glmnet") |>
-  set_mode("classification")
+results$predictions |>
+  conf_mat(truth = diagnosis, estimate = .pred_class)
 
-en_workflow <- workflow() |>
-  add_recipe(en_recipe) |>
-  add_model(en_spec)
+plot_data <- results$predictions |>
+  count(actual = diagnosis, predicted = .pred_class, .drop = FALSE) |>
+  mutate(comparison = case,
+         auc = filter(results$metrics, .metric == "roc_auc")$mean)
 
-grid <- tidyr:: crossing(
-  penalty = 10^seq(-4, 0, length.out = 15),
-  mixture = c(0, 0.25, 0.5, 0.75, 1)
-)
+dir.create(here("results","demographic_elastic_net"),
+           showWarnings = FALSE, recursive = TRUE)
 
-tuned <- tune_grid(
-  en_workflow,,
-  resamples = folds,
-  grid = grid,
-  metrics = metric_set(accuracy, roc_auc, sens, spec),
-  control = control_grid(save_pred = TRUE)
-)
+write.csv(plot_data,
+          here("results", "demographic_elastic_net",
+               "alcohol_use.csv"),
+          row.names = FALSE
+          )
 
-best <- select_best(tuned, metric = "roc_auc")
-results <- collect_metrics(tuned) |>
-  dplyr::filter(penalty == best$penalty, mixture == best$mixture) |>
-  dplyr::select(.metric, mean)
 
-predictions <- collect_predictions(tuned, parameters = best)
-final_fit <- en_workflow |>
-  finalize_workflow(best) |>
-  fit(data = data)
-
-comparison_table <- predictions |> 
-  dplyr::count(actual = diagnosis, predicted = .pred_class, name = "n")|>
-  dplyr::mutate(
-    comparison = paste(case),
-    auc = results$mean[results$.metric == "roc_auc"]
-  ) |>
-  dplyr::select(actual, predicted, n, comparison, auc)
-
-print(best)
-print(results)
-print(comparison_table)
   
 ```
 

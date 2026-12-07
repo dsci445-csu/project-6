@@ -1,0 +1,5 @@
+"actual","predicted","n","comparison","auc"
+"case","case",98,"Schizophrenia",0.91293771043771
+"case","control",19,"Schizophrenia",0.91293771043771
+"control","case",14,"Schizophrenia",0.91293771043771
+"control","control",81,"Schizophrenia",0.91293771043771

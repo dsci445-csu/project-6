@@ -1,5 +1,46 @@
 ---
-title: "ptsd_vs_healthy"
-output: html_document
+title: "Elastic Net Regression: PTSD vs Healthy"
 ---
 
+```{r}
+library(tidymodels)
+library(here)
+library(glmnet)
+
+data <- read.csv(here("datasets", "full_data", "EEGDataDemographicOnly.csv"))
+
+case <- "Posttraumatic stress disorder"
+
+data <- subset(data, specific.disorder %in% c(case, "Healthy control"))
+
+data$diagnosis <- factor(
+  ifelse(data$specific.disorder == case, "case", "control"),
+  levels = c("case", "control")
+)
+
+data$sex <- factor(data$sex)
+
+source(here("scripts", "train_models", "baselines", "demographic_elastic_net", "cross_validate_elastic_net.R"))
+
+results <- cross_validate_elastic_net(data)
+
+results$metrics
+results$parameters
+
+results$predictions |>
+  conf_mat(truth = diagnosis, estimate = .pred_class)
+
+plot_data <- results$predictions |>
+  count(actual = diagnosis, predicted = .pred_class, .drop = FALSE) |>
+  mutate(comparison = case,
+         auc = filter(results$metrics, .metric == "roc_auc")$mean)
+
+dir.create(here("results","demographic_elastic_net"),
+           showWarnings = FALSE, recursive = TRUE)
+
+write.csv(plot_data,
+          here("results", "demographic_elastic_net",
+               "ptsd.csv"),
+          row.names = FALSE
+          )
+```

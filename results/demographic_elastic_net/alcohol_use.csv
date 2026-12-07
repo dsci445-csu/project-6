@@ -1,0 +1,5 @@
+"actual","predicted","n","comparison","auc"
+"case","case",69,"Alcohol use disorder",0.883728395061728
+"case","control",24,"Alcohol use disorder",0.883728395061728
+"control","case",14,"Alcohol use disorder",0.883728395061728
+"control","control",81,"Alcohol use disorder",0.883728395061728
