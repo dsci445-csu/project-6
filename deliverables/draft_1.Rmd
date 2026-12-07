@@ -67,14 +67,16 @@ knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
 
 ## Elastic Net Confusion Matrices
 
-```{r}
-```{r, en_confusion, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics(
-  filepath(project_root,"results","demographic_elastic_net","elastic_net_confusion_matrices.png", error = FALSE)
-```
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("../results/demographic_elastic_net/elastic_net_confusion_matrices.png", error = FALSE)
 ```
 
+## Elastic Net Comparison
 
+
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_auc_comparison.png", error = FALSE)
+```
 
 ## Demographic Multiclass Models: KNN
 
