@@ -47,6 +47,7 @@ knitr::include_graphics("dataset_overview.png", error = FALSE)
 - Included age, sex, and education. Trained models with and without IQ.
 - Reported 10-fold cross validated AUC
 - Best models are ElasticNet, seperating a disorder from a healthy baseline
+- Did not report any baseline models with only demographic information
 
 ##
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
@@ -54,9 +55,8 @@ knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
 ```
 
 ## Demographic Binary Classification: Logistic Regression
-
-- We chose the 5 best models from the paper to train a baseline on
-- One model trained per disorder, vs a healthy baseline
+- Chose the 5 best AUC models from the paper to train a baseline on
+- One model trained per disorder, vs a healthy control
 - Predictors Included: Age, Sex, Education, IQ
 
 
