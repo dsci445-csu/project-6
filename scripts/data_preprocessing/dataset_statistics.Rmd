@@ -1,0 +1,250 @@
+---
+title: "Dataset Demographic Statistics"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+
+find_project_root <- function(path = getwd()) {
+  path <- normalizePath(path, winslash = "/", mustWork = TRUE)
+  data_relative_path <- file.path(
+    "datasets", "full_data", "EEGDataDemographicOnly.csv"
+  )
+
+  repeat {
+    if (file.exists(file.path(path, data_relative_path))) {
+      return(path)
+    }
+
+    parent <- dirname(path)
+    if (identical(parent, path)) {
+      stop("Could not find the project root containing the demographic dataset.")
+    }
+    path <- parent
+  }
+}
+
+project_root <- find_project_root()
+data_file <- file.path(
+  project_root, "datasets", "full_data", "EEGDataDemographicOnly.csv"
+)
+output_dir <- file.path(project_root, "deliverables", "dataset_statistics")
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+
+data <- read.csv(data_file, stringsAsFactors = FALSE)
+required_columns <- c("sex", "age", "education", "IQ", "main.disorder")
+missing_columns <- setdiff(required_columns, names(data))
+if (length(missing_columns) > 0) {
+  stop(
+    "The demographic dataset is missing required columns: ",
+    paste(missing_columns, collapse = ", ")
+  )
+}
+
+group_levels <- c(
+  "Healthy control",
+  "Schizophrenia",
+  "Mood disorder",
+  "Addictive disorder",
+  "Anxiety disorder",
+  "Trauma and stress related disorder",
+  "Obsessive compulsive disorder"
+)
+unexpected_groups <- setdiff(unique(data$main.disorder), group_levels)
+if (length(unexpected_groups) > 0) {
+  stop(
+    "Unexpected main.disorder values: ",
+    paste(unexpected_groups, collapse = ", ")
+  )
+}
+data$main.disorder <- factor(data$main.disorder, levels = group_levels)
+```
+
+## Demographic characteristics
+
+Continuous variables are reported as mean (standard deviation). Female
+participants are reported as count (percentage); percentages use participants
+with recorded sex as the denominator. Group sample sizes include all
+participants, including those with missing education or IQ.
+
+```{r demographic-summary}
+format_mean_sd <- function(values) {
+  observed <- values[!is.na(values)]
+  if (length(observed) == 0) {
+    return(NA_character_)
+  }
+  sprintf("%.1f (%.1f)", mean(observed), sd(observed))
+}
+
+demographic_summary <- do.call(
+  rbind,
+  lapply(group_levels[group_levels %in% data$main.disorder], function(group) {
+    group_data <- data[data$main.disorder == group, ]
+    recorded_sex <- !is.na(group_data$sex) & nzchar(group_data$sex)
+    female_n <- sum(group_data$sex[recorded_sex] == "F")
+    female_percent <- if (sum(recorded_sex) == 0) {
+      NA_real_
+    } else {
+      100 * female_n / sum(recorded_sex)
+    }
+
+    data.frame(
+      Group = group,
+      n = nrow(group_data),
+      `Age (mean (SD), years)` = format_mean_sd(group_data$age),
+      `Female (n, %)` = if (is.na(female_percent)) {
+        NA_character_
+      } else {
+        sprintf("%d (%.1f%%)", female_n, female_percent)
+      },
+      `Education (mean (SD), years)` = format_mean_sd(group_data$education),
+      `IQ (mean (SD))` = format_mean_sd(group_data$IQ),
+      check.names = FALSE
+    )
+  })
+)
+
+write.csv(
+  demographic_summary,
+  file.path(output_dir, "demographic_characteristics.csv"),
+  row.names = FALSE,
+  na = ""
+)
+knitr::kable(demographic_summary, caption = "Demographic characteristics by main disorder")
+```
+
+## Age distribution
+
+The following table and chart use shared five-year age bands and show counts by
+main disorder. Percentages in the CSV are within each disorder group.
+
+```{r age-distribution}
+age_min <- floor(min(data$age, na.rm = TRUE) / 5) * 5
+age_max <- ceiling(max(data$age, na.rm = TRUE) / 5) * 5
+age_breaks <- seq(age_min, age_max, by = 5)
+age_labels <- paste0(
+  age_breaks[-length(age_breaks)],
+  " to <",
+  age_breaks[-1]
+)
+data$age_band <- cut(
+  data$age,
+  breaks = age_breaks,
+  labels = age_labels,
+  right = FALSE,
+  include.lowest = TRUE
+)
+
+age_distribution <- expand.grid(
+  Group = group_levels[group_levels %in% data$main.disorder],
+  `Age band (years)` = age_labels,
+  stringsAsFactors = FALSE
+)
+age_distribution$n <- mapply(
+  function(group, band) {
+    sum(data$main.disorder == group & data$age_band == band, na.rm = TRUE)
+  },
+  age_distribution$Group,
+  age_distribution[["Age band (years)"]]
+)
+group_sizes <- table(data$main.disorder)
+age_distribution[["Percent within group"]] <- round(
+  100 * age_distribution$n /
+    as.numeric(group_sizes[age_distribution$Group]),
+  1
+)
+
+write.csv(
+  age_distribution,
+  file.path(output_dir, "age_distribution.csv"),
+  row.names = FALSE
+)
+knitr::kable(age_distribution, caption = "Age distribution by main disorder")
+
+age_chart_file <- file.path(output_dir, "age_distribution_by_group.png")
+png(filename = age_chart_file, width = 1400, height = 1200, res = 150)
+old_par <- par(
+  mfrow = c(4, 2),
+  mar = c(5, 3.5, 3, 1),
+  oma = c(0, 0, 2, 0)
+)
+age_counts <- xtabs(
+  n ~ Group + `Age band (years)`,
+  data = age_distribution,
+  drop.unused.levels = FALSE
+)
+age_counts <- age_counts[
+  group_levels[group_levels %in% data$main.disorder],
+  age_labels,
+  drop = FALSE
+]
+shared_y_max <- max(age_counts) * 1.1
+for (group in rownames(age_counts)) {
+  barplot(
+    age_counts[group, ],
+    names.arg = age_labels,
+    las = 2,
+    cex.names = 0.7,
+    ylim = c(0, shared_y_max),
+    ylab = "Participants",
+    main = group
+  )
+}
+plot.new()
+mtext("Age distribution by main disorder", outer = TRUE, cex = 1.2)
+par(old_par)
+dev.off()
+knitr::include_graphics(age_chart_file)
+```
+
+## Mean age by disorder
+
+Bars show mean age by main disorder; error bars show one standard error above
+and below the mean.
+
+```{r mean-age-chart}
+mean_age_summary <- do.call(
+  rbind,
+  lapply(group_levels[group_levels %in% data$main.disorder], function(group) {
+    ages <- data$age[data$main.disorder == group]
+    ages <- ages[!is.na(ages)]
+    data.frame(
+      Group = group,
+      n = length(ages),
+      mean_age = mean(ages),
+      se_age = sd(ages) / sqrt(length(ages))
+    )
+  })
+)
+
+mean_age_chart_file <- file.path(output_dir, "mean_age_by_disorder.png")
+png(filename = mean_age_chart_file, width = 1500, height = 1000, res = 150)
+par(mar = c(5, 15, 4, 2))
+bar_positions <- barplot(
+  height = mean_age_summary$mean_age,
+  names.arg = paste0(
+    mean_age_summary$Group,
+    " (n=",
+    mean_age_summary$n,
+    ")"
+  ),
+  horiz = TRUE,
+  las = 1,
+  xlim = c(0, max(mean_age_summary$mean_age + mean_age_summary$se_age) * 1.1),
+  xlab = "Mean age (years)",
+  main = "Mean Age by Main Disorder (+/- 1 SE)",
+  col = "#4C78A8"
+)
+arrows(
+  x0 = mean_age_summary$mean_age - mean_age_summary$se_age,
+  y0 = bar_positions,
+  x1 = mean_age_summary$mean_age + mean_age_summary$se_age,
+  y1 = bar_positions,
+  angle = 90,
+  code = 3,
+  length = 0.08
+)
+dev.off()
+knitr::include_graphics(mean_age_chart_file)
+```
