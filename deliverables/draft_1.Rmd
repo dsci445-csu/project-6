@@ -54,6 +54,22 @@ read.csv <- function(file, ...) {
 
 ## Demographic Binary Classification: Random Forest
 
+## Demographic Multiclass Models: Elastic Net
+
+- combines ridge and lasso regularization
+- Predictors age, sex, education, IQ
+
+## Elastic Net Confusion Matrices
+
+```{r}
+```{r, en_confusion, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics(
+  filepath(project_root,"results","demographic_elastic_net","elastic_net_confusion_matrices.png", error = FALSE)
+```
+```
+
+
+
 ## Demographic Multiclass Models: KNN
 
 ## Demographic Multiclass Models: LDA
