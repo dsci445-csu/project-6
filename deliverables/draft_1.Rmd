@@ -65,10 +65,19 @@ knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comp
 ```
 ## Demographic Binary Classification: Random Forest
 
-## Demographic Multiclass Models: Elastic Net
+## Demographic Binary Classification: Elastic Net
 
-- combines ridge and lasso regularization
-- Predictors age, sex, education, IQ
+- Combines ridge and lasso regularization
+
+- Reduces coefficients to prevent overfitting
+
+- Predictors: age, sex, education, and IQ.
+
+- Five seperate disorder-versus-control(healthy) classification models
+
+- Stratified 10 fold cross validation
+
+- Hyperparamters selected using ROC AUC
 
 ## Elastic Net Confusion Matrices
 
