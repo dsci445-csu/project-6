@@ -60,7 +60,7 @@ knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
 
 
 ```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
-knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comparison.png", error = FALSE)
+knitr::include_graphics("logistic_paper_auc_comparison.png", error = FALSE)
 ```
 ##
 ```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
