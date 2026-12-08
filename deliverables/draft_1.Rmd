@@ -34,9 +34,8 @@ slides > slide img {
 ## The Dataset (Park, et al)
 
 - 945 adult individual from a single Korean medical center
-- Data for age, sex, education, IQ, disorder
+- Data for age, sex, education, IQ, pychiatric disorder
 - Frequency bands for five minutes of resting state EEG data from 19 electrode locations (1141 combinations )
-- Categorical Variable for Psychiatric Disorder
 
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
 knitr::include_graphics("dataset_overview.png", error = FALSE)
