@@ -20,9 +20,19 @@ slides > slide img {
   display: block;
   margin: 0 auto;
 }
+slides > slide img.left-img,
+.slide img.left-img {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 40vh !important;
+  height: auto !important;
+  object-fit: contain;
+  display: block !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+}
 </style>
-
-
 
 ## Introduction
 
@@ -58,10 +68,10 @@ knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
 - Trained one model per disorder versus healthy controls.
 - Predictors included age, sex, education, and IQ.
 
-
-```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
+```{r, echo = FALSE, out.extra = 'class="left-img"'}
 knitr::include_graphics("logistic_paper_auc_comparison.png", error = FALSE)
 ```
+
 ##
 ```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
 knitr::include_graphics("logistic_results_table.png", error = FALSE)
@@ -90,7 +100,6 @@ knitr::include_graphics("logistic_confusion_matrices.png", error = FALSE)
 knitr::include_graphics("DemographicRandomForestPerformance.png", error = FALSE)
 ```
 
-
 ## Random Forest Comparison
 
 - Competitive performance using only four demographic predictors.
@@ -100,7 +109,6 @@ knitr::include_graphics("DemographicRandomForestPerformance.png", error = FALSE)
 ```{r, echo = FALSE, out.extra = 'style="width: 80% !important; height: auto !important;"'}
 knitr::include_graphics("ComparisonAUCsRandomForest.png", error = FALSE)
 ```
-
 
 ## Demographic Binary Classification: Elastic Net
 
@@ -128,7 +136,6 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_confusio
 
 ## Elastic Net Comparison
 
-
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
 knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_auc_comparison.png", error = FALSE)
 ```
@@ -138,8 +145,6 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_au
 - Trained KNN and LDA models.
 - The best KNN model achieved only 29.5% cross-validated AUC (k = 5).
 - The best LDA model achieved only 23.5%.
-
-
 
 ## Conclusions
 - Demographics account for a high amount of within-dataset predictive power for binary classification models.
@@ -151,9 +156,6 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_au
 - Test models on new data from different locations.
 - Use statistical methods to distinguish the proportion of variance attributable to demographic information and IQ from the proportion attributable to EEG data.
 - Train multiclass models on EEG data.
-
-<<<<<<< HEAD
-
 
 ```{r eval=FALSE, include=FALSE, results='asis'}
 files <- normalizePath(file.path(project_root, "scripts/train_models/baselines", c(
@@ -185,18 +187,14 @@ for (f in files) {
 }
 ```
 
-
 ## Results
 
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
 knitr::include_graphics("../results/demographic_logistic/logistic_confusion_matrices.png", error = FALSE)
 ```
 
-
 ## Paper's Results
 
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
 knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comparison.png", error = FALSE)
 ```
-=======
->>>>>>> 4e5399cb236e8512e39332daf44d7ad66bf13483
