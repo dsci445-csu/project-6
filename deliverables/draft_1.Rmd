@@ -157,7 +157,7 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_au
 ## Demographic Multiclass Models
 
 - Trained KNN and LDA models.
-- The best KNN model achieved only 29.5% cross-validated AUC (k = 5).
+- The best KNN model achieved only 29.5% cross-validated accuracy (k = 5).
 - The best LDA model achieved only 23.5%.
 
 ## Conclusions
