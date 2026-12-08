@@ -171,6 +171,10 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_au
 - Use statistical methods to distinguish the proportion of variance attributable to demographic information and IQ from the proportion attributable to EEG data.
 - Train multiclass models on EEG data.
 
+## Citations
+- Park SM, Jeong B, Oh DY, Choi C-H, Jung HY, Lee J-Y, Lee D and Choi J-S (2021) Identification of Major Psychiatric Disorders From Resting-State Electroencephalography Using a Machine Learning Approach. Front. Psychiatry 12:707581. doi: 10.3389/fpsyt .2021.707581
+
+
 ```{r eval=FALSE, include=FALSE, results='asis'}
 files <- normalizePath(file.path(project_root, "scripts/train_models/baselines", c(
   "KNN_demographic_only.Rmd",
@@ -201,14 +205,3 @@ for (f in files) {
 }
 ```
 
-## Results
-
-```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics("../results/demographic_logistic/logistic_confusion_matrices.png", error = FALSE)
-```
-
-## Paper's Results
-
-```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comparison.png", error = FALSE)
-```
