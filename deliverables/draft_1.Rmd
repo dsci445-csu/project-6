@@ -81,14 +81,26 @@ knitr::include_graphics("logistic_confusion_matrices.png", error = FALSE)
 - Captures nonlinear relationships and interactions between predictors
 
 ## Random Forest Results
-```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
+
+- Average AUC of 0.90% across all five disorders.
+- Classification accuracy ranged from 80.2% to 89.1%.
+- PTSD achieved the highest AUC (0.949).
+
+```{r, echo = FALSE, out.extra = 'style="width: 58% !important; height: auto !important;"'}
 knitr::include_graphics("DemographicRandomForestPerformance.png", error = FALSE)
 ```
 
+
 ## Random Forest Comparison
-```{r, echo = FALSE, our.width = "70%", fid.align = "center"}
+
+- Competitive performance using only four demographic predictors.
+- Similar reported AUC for PTSD and schizophrenia.
+- Highlights the importance of establishing demographic-only baseline.
+
+```{r, echo = FALSE, out.extra = 'style="width: 80% !important; height: auto !important;"'}
 knitr::include_graphics("ComparisonAUCsRandomForest.png", error = FALSE)
 ```
+
 
 ## Demographic Multiclass Models: Elastic Net
 
