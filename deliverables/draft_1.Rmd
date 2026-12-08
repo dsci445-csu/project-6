@@ -74,7 +74,7 @@ knitr::include_graphics("logistic_paper_auc_comparison.png", error = FALSE)
 ```
 
 ##
-```{r, echo=FALSE, fig.align="center", out.extra='style="width: 40% !important; height: auto !important;"'}
+```{r, echo=FALSE, fig.align="center", out.extra='style="width: 105% !important; height: auto !important;"'}
 knitr::include_graphics("logistic_results_table.png", error = FALSE)
 ```
 
