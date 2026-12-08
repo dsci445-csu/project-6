@@ -51,4 +51,26 @@ metrics
 
 collect_predictions(results) |>
   conf_mat(truth = diagnosis, estimate = .pred_class)
+
+matrices <- collect_predictions(results) |>
+  count(predicted = .pred_class, actual = diagnosis) |>
+  mutate(
+    comparison = "PTSD",
+    auc = metrics$mean[metrics$.metric == "roc_auc"],
+    accuracy = metrics$mean[metrics$.metric == "accuracy"],
+    sens = metrics$mean[metrics$.metric == "sens"],
+    spec = metrics$mean[metrics$.metric == "specificity"]
+  )
+
+dir.create(
+  here("results", "demographic_random_forest"),
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+write.csv(
+  matrices,
+  here("results", "demographic_random_forest", "ptsd.csv"),
+  row.names = FALSE
+)
 ```
