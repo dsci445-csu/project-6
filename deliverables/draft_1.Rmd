@@ -53,7 +53,7 @@ knitr::include_graphics("dataset_overview.png", error = FALSE)
 knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
 ```
 
-## Demographic Binary Classification: Logistic Regression
+## Demographic Baseline: Logistic Regression
 - Chose the five models with the best AUCs from the paper to train baselines.
 - Trained one model per disorder versus healthy controls.
 - Predictors included age, sex, education, and IQ.
