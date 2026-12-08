@@ -73,6 +73,22 @@ knitr::include_graphics("logistic_confusion_matrices.png", error = FALSE)
 ```
 
 ## Demographic Binary Classification: Random Forest
+- Trained five bindary classification models, one for each disorder against healthy controls.
+- Predictors included age, sex, education, and IQ.
+- Used 500 decision trees.
+- Randomly selected two predictors at each split ($\sqrt{p}$).
+- Evaluated using 10-fold stratified cross-validation.
+- Captures nonlinear relationships and interactions between predictors
+
+## Random Forest Results
+```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
+knitr::include_graphics("DemographicRandomForestPerformance.png", error = FALSE)
+```
+
+## Random Forest Comparison
+```{r, echo = FALSE, our.width = "70%", fid.align = "center"}
+knitr::include_graphics("ComparisonAUCsRandomForest.png", error = FALSE)
+```
 
 ## Demographic Multiclass Models: Elastic Net
 
