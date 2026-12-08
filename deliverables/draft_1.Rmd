@@ -102,9 +102,22 @@ knitr::include_graphics("ComparisonAUCsRandomForest.png", error = FALSE)
 ```
 
 
-## Demographic Multiclass Models: Elastic Net
+## Demographic Binary Classification: Elastic Net
+
+- Combines ridge and lasso regularization
+
+- Reduces coefficients to prevent overfitting
+
+- Predictors: age, sex, education, and IQ.
+
+- Five seperate disorder-versus-control(healthy) classification models
+
+- Stratified 10 fold cross validation
+
+- Hyperparamters selected using ROC AUC
 
 - Combines ridge and lasso regularization.
+
 - Predictors: age, sex, education, and IQ.
 
 ## Elastic Net Confusion Matrices
