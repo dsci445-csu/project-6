@@ -92,20 +92,24 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_confusio
 knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_auc_comparison.png", error = FALSE)
 ```
 
-## Demographic Multiclass Models: KNN
+## Demographic Multiclass Models
 
-## Demographic Multiclass Models: LDA
+- Trained KNN and LDA Models
+- Best KNN achieved only 29.5% cross calidated AUC (k=5)
+- Best LDA achieved only 23.5%
+
+
 
 ## Conclusions
 - Demographics Account for a high amount of within-dataset predictive power for binary classification models
+- Reporting a high AUC without baselines or a test set can be misleading
 - We cannot claim to have found true associations between demographics and psychiatric disorders based only on one dataset
-
-## Takeaways 
-- Baselines are important!
-- Binary Classification Doesn't Necessarily Generalize to Multiclass
-
+- Our models success at binary classification could not generalize to multiclass
 
 ## Future Work
+-  Test models on new data from different locations
+-  Utilize statistical methods to quantify the proportion of variance attributable to demographic information and IQ from the variance attributable to EEG data
+- Train multi-class models on EEG data.
 
 <<<<<<< HEAD
 
