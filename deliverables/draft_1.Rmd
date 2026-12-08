@@ -82,7 +82,7 @@ knitr::include_graphics("logistic_confusion_matrices.png", error = FALSE)
 
 ## Random Forest Results
 
-- Average AUC of 0.90% across all five disorders.
+- Average AUC of 0.906 across all five disorders.
 - Classification accuracy ranged from 80.2% to 89.1%.
 - PTSD achieved the highest AUC (0.949).
 
