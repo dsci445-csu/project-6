@@ -1,5 +1,6 @@
 ---
 title: "The Importance of Baseline Models for EEG-Based Psychiatric Disorder Classification"
+author: "Nathaniel Enis, Sean Jenkins, and Jakob Markusfeld"
 output:
   ioslides_presentation:
     smaller: true
