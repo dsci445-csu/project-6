@@ -66,6 +66,12 @@ knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comp
 ```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
 knitr::include_graphics("logistic_results_table.png", error = FALSE)
 ```
+
+##
+```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
+knitr::include_graphics("logistic_confusion_matrices.png", error = FALSE)
+```
+
 ## Demographic Binary Classification: Random Forest
 
 ## Demographic Multiclass Models: Elastic Net
