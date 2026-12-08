@@ -26,27 +26,27 @@ slides > slide img {
 
 ## Introduction
 
-- Core question: Can ML methods be used to classify psychiatric disorders based on EEG data
-- Park et. al establishes reports high accuracy for binary classification models 
-- First We train demographic only baseline models to compare to the 5 best performing models reported in the paper
-- Next, we train 2 multi-class demographic only models to serve as baselines for future work.
+- Core question: Can ML methods be used to classify psychiatric disorders based on EEG data?
+- Park et al. report high accuracy for binary classification models.
+- First, we train demographic-only baseline models to compare with the five best-performing models reported in the paper.
+- Next, we train two multiclass demographic-only models to serve as baselines for future work.
 
 ## The Dataset (Park, et al)
 
-- 945 adult individual from a single Korean medical center
-- Data for age, sex, education, IQ, pychiatric disorder
-- Frequency bands for five minutes of resting state EEG data from 19 electrode locations (1141 combinations )
+- 945 adults from a single Korean medical center
+- Data on age, sex, education, IQ, and psychiatric disorders
+- Frequency bands from five minutes of resting-state EEG data at 19 electrode locations (1,141 combinations)
 
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
 knitr::include_graphics("dataset_overview.png", error = FALSE)
 ```
 
 ## Prior Work: Predicting Psychiatric Disorders with EEG Data
-- Trained binary classification models on pairs of classes (SVM, Random Forest, ElasticNet)
-- Included age, sex, and education. Trained models with and without IQ.
-- Reported 10-fold cross validated AUC
-- Best models are ElasticNet, seperating a disorder from a healthy baseline
-- Did not report any baseline models with only demographic information
+- Trained binary classification models on pairs of classes (SVM, random forest, and elastic net)
+- Included age, sex, and education; trained models with and without IQ.
+- Reported 10-fold cross-validated AUC.
+- The best models used elastic net to distinguish a disorder from a healthy baseline.
+- Did not report any baseline models using demographic information only.
 
 ##
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
@@ -54,9 +54,9 @@ knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
 ```
 
 ## Demographic Binary Classification: Logistic Regression
-- Chose the 5 best AUC models from the paper to train a baseline on
-- One model trained per disorder, vs a healthy control
-- Predictors Included: Age, Sex, Education, IQ
+- Chose the five models with the best AUCs from the paper to train baselines.
+- Trained one model per disorder versus healthy controls.
+- Predictors included age, sex, education, and IQ.
 
 
 ```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
@@ -73,7 +73,7 @@ knitr::include_graphics("logistic_confusion_matrices.png", error = FALSE)
 ```
 
 ## Demographic Binary Classification: Random Forest
-- Trained five bindary classification models, one for each disorder against healthy controls.
+- Trained five binary classification models, one for each disorder versus healthy controls.
 - Predictors included age, sex, education, and IQ.
 - Used 500 decision trees.
 - Randomly selected two predictors at each split ($\sqrt{p}$).
@@ -92,8 +92,8 @@ knitr::include_graphics("ComparisonAUCsRandomForest.png", error = FALSE)
 
 ## Demographic Multiclass Models: Elastic Net
 
-- combines ridge and lasso regularization
-- Predictors age, sex, education, IQ
+- Combines ridge and lasso regularization.
+- Predictors: age, sex, education, and IQ.
 
 ## Elastic Net Confusion Matrices
 
@@ -110,22 +110,22 @@ knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_au
 
 ## Demographic Multiclass Models
 
-- Trained KNN and LDA Models
-- Best KNN achieved only 29.5% cross calidated AUC (k=5)
-- Best LDA achieved only 23.5%
+- Trained KNN and LDA models.
+- The best KNN model achieved only 29.5% cross-validated AUC (k = 5).
+- The best LDA model achieved only 23.5%.
 
 
 
 ## Conclusions
-- Demographics Account for a high amount of within-dataset predictive power for binary classification models
-- Reporting a high AUC without baselines or a test set can be misleading
-- We cannot claim to have found true associations between demographics and psychiatric disorders based only on one dataset
-- Our models success at binary classification could not generalize to multiclass
+- Demographics account for a high amount of within-dataset predictive power for binary classification models.
+- Reporting a high AUC without baselines or a test set can be misleading.
+- We cannot claim to have found true associations between demographics and psychiatric disorders based on only one dataset.
+- Our models' success at binary classification does not mean they generalize to multiclass classification.
 
 ## Future Work
--  Test models on new data from different locations
--  Utilize statistical methods to quantify the proportion of variance attributable to demographic information and IQ from the variance attributable to EEG data
-- Train multi-class models on EEG data.
+- Test models on new data from different locations.
+- Use statistical methods to distinguish the proportion of variance attributable to demographic information and IQ from the proportion attributable to EEG data.
+- Train multiclass models on EEG data.
 
 <<<<<<< HEAD
 
