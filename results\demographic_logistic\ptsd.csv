@@ -1,0 +1,5 @@
+"actual","predicted","n","comparison","auc","sensitivity","specificity"
+"case","case",43,"Posttraumatic stress disorder",0.927777777777778,0.83,0.978888888888889
+"case","control",9,"Posttraumatic stress disorder",0.927777777777778,0.83,0.978888888888889
+"control","case",2,"Posttraumatic stress disorder",0.927777777777778,0.83,0.978888888888889
+"control","control",93,"Posttraumatic stress disorder",0.927777777777778,0.83,0.978888888888889

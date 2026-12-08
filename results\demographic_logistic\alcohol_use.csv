@@ -1,0 +1,5 @@
+"actual","predicted","n","comparison","auc","sensitivity","specificity"
+"case","case",70,"Alcohol use disorder",0.882493827160494,0.752222222222222,0.843333333333333
+"case","control",23,"Alcohol use disorder",0.882493827160494,0.752222222222222,0.843333333333333
+"control","case",15,"Alcohol use disorder",0.882493827160494,0.752222222222222,0.843333333333333
+"control","control",80,"Alcohol use disorder",0.882493827160494,0.752222222222222,0.843333333333333

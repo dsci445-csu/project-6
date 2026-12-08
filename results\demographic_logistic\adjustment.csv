@@ -1,0 +1,5 @@
+"actual","predicted","n","comparison","auc","sensitivity","specificity"
+"case","case",30,"Adjustment disorder",0.960092592592593,0.775,0.946666666666667
+"case","control",8,"Adjustment disorder",0.960092592592593,0.775,0.946666666666667
+"control","case",5,"Adjustment disorder",0.960092592592593,0.775,0.946666666666667
+"control","control",90,"Adjustment disorder",0.960092592592593,0.775,0.946666666666667

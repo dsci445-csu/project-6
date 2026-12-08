@@ -49,4 +49,24 @@ metrics
 
 collect_predictions(results) |>
   conf_mat(truth = diagnosis, estimate = .pred_class)
+
+library(here)
+
+matrices <- collect_predictions(results) |>
+  count(predicted = .pred_class, actual = diagnosis) |>
+  mutate(
+    comparison = "Adjustment disorder",
+    auc = metrics$mean[metrics$.metric == "roc_auc"],
+    accuracy = metrics$mean[metrics$.metric == "accuracy"],
+    sens = metrics$mean[metrics$.metric == "sens"],
+    spec = metrics$mean[
+      metrics$.metric %in% c("spec", "specificity")
+    ]
+  )
+
+write.csv(
+  matrices,
+  here("results", "demographic_random_forest", "adjustment.csv"),
+  row.names = FALSE
+)
 ```

@@ -106,9 +106,22 @@ knitr::include_graphics("DemographicRandomForestPerformance.png", error = FALSE)
 - Similar reported AUC for PTSD and schizophrenia.
 - Highlights the importance of establishing demographic-only baseline.
 
-```{r, echo = FALSE, out.extra = 'style="width: 80% !important; height: auto !important;"'}
-knitr::include_graphics("ComparisonAUCsRandomForest.png", error = FALSE)
+```{r, echo=FALSE, fig.show="hold", out.extra='style="width: 50% !important; height: auto !important; display: inline-block !important;"'}
+knitr::include_graphics(c(
+  "random_forest_paper_auc_comparison.png",
+  "random_forest_paper_sens_spec.png"
+))
 ```
+
+## Random Forest: Confusion Matrices
+
+```{r, echo=FALSE, fig.align="center", out.extra='style="width: 60% !important; height: auto !important;"'}
+knitr::include_graphics("random_forest_confusion_matrices.png")
+```
+
+- Most healthy controls were correctly classified.
+- Sensitivity was generally lower than specificity.
+- Schizophrenia had the highest sensitivity.
 
 ## Demographic Binary Classification: Elastic Net
 

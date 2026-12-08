@@ -56,7 +56,7 @@ collect_predictions(results) |>
 matrices <- collect_predictions(results) |>
   count(predicted = .pred_class, actual = diagnosis) |>
   mutate(
-    comparison = "Adjustment disorder",
+    comparison = case,
     auc = metrics$mean[metrics$.metric == "roc_auc"],
     accuracy = metrics$mean[metrics$.metric == "accuracy"],
     sens = metrics$mean[metrics$.metric == "sens"],
@@ -72,6 +72,22 @@ dir.create(
 write.csv(
   matrices,
   here("results", "demographic_random_forest", "adjustment.csv"),
+  row.names = FALSE
+)
+
+matrices <- collect_predictions(results) |>
+  count(predicted = .pred_class, actual = diagnosis) |>
+  mutate(
+    comparison = case,
+    auc = metrics$mean[metrics$.metric == "roc_auc"],
+    accuracy = metrics$mean[metrics$.metric == "accuracy"],
+    sens = metrics$mean[metrics$.metric == "sens"],
+    spec = metrics$mean[metrics$.metric == "specificity"]
+  )
+
+write.csv(
+  matrices,
+  here("results", "demographic_random_forest", "alcohol_use.csv"),
   row.names = FALSE
 )
 ```
