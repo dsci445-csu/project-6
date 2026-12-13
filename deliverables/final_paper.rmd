@@ -6,6 +6,11 @@ fontsize: 12pt
 geometry: margin=1in
 linestretch: 2
 fontfamily: newtxtext
+header-includes:
+  - \setlength{\parindent}{0.5in}
+  - \setlength{\parskip}{0pt}
+  - \usepackage{indentfirst}
+  - \usepackage{float}
 ---
 
 
@@ -66,11 +71,11 @@ Similar to logistic regression, we trained five separate binary classification m
 Each random forest consisted of 500 decision trees, with two randomly selected predictors considered at each split.
 We chose random forest because of its ability to capture nonlinear relationships and interactions between predictors.
 We evaluated each model using 10-fold stratified cross-validation to maintain approximately the same proportion of disorder cases and healthy controls across folds.
-  Across the five disorders, our random forest models achieved an average AUC of 0.906, with classification accuracy ranging from 80.2% to 89.1\$.
+Across the five disorders, our random forest models achieved an average AUC of 0.906, with classification accuracy ranging from 80.2% to 89.1\$.
 PTSD achieved the highest AUC of 0.949.
 These results demonstrate that demographic information alone contains a substantial amount of predictive information within this dataset, even without the inclusion of EEG measurements.
 
-```{r rf-results, echo=FALSE, out.width="100%", fig.cap="Cross-validated classification performance of demographic-only random forest models across five psychiatric disorders."}
+```{r rf-results, echo=FALSE, out.width="70%", fig.pos="H", fig.cap="Cross-validated classification performance of demographic-only random forest models across five psychiatric disorders."}
 knitr::include_graphics("DemographicRandomForestPerformance.png")
 
 ```
@@ -80,11 +85,11 @@ In particular, the models for PTSD and schizophrenia performed similarly to thos
 However, the original paper generally reported higher sensitivity, while our models maintained relatively competitive specificity.
 These findings highlight the importance of establishing demographic-only baselines when evaluating the additional predictive value of EEG data.
 
-```{r rf-auc-comparison, echo=FALSE, out.width="100%", fig.cap="Cross-validated AUC: demographic random forest compared with the original paper."}
+```{r rf-auc-comparison, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Cross-validated AUC: demographic random forest compared with the original paper."}
 knitr::include_graphics("ComparisonAUCsRandomForest.png")
 ```
 
-```{r rf-sens-spec, echo=FALSE, out.width="100%", fig.cap="Comparison of sensitivity and specificity between demographic random forest models and the original paper."}
+```{r rf-sens-spec, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Comparison of sensitivity and specificity between demographic random forest models and the original paper."}
 knitr::include_graphics("random_forest_paper_sens_spec.png")
 
 ```
@@ -94,7 +99,7 @@ Across the five disorders, sensitivity was generally lower than specificity, ind
 Schizophrenia achieved the highest sensitivity of approximately 88%.
 Although our models demonstrated strong predictive performance, further evaluation using an independent dataset would be necessary to determine whether these results generalize to other populations.
 
-```{r f-confusion, echo=FALSE, out.width="100%", fig.cap="Pooled cross-validated confusion matrices for demographic random forest."}
+```{r f-confusion, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Pooled cross-validated confusion matrices for demographic random forest."}
 knitr::include_graphics("random_forest_confusion_matrices.png")
 
 
