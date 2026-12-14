@@ -105,6 +105,26 @@ knitr::include_graphics("random_forest_confusion_matrices.png")
 
 ```
 
+## Elastic Net
+
+To further investigate the predictive power of demographic information and IQ, we trained five separate binary classification models using elastic net regularization. We chose elastic net because it was the strongest overall performance among statistical learning methods used by Park et al.(2021). However, unlike the models presented in the paper, our models were trained only on age, sex, education, and IQ. Our objective was to determine whether comparable predictive performance could be achieved without including EEG measurements.
+
+  Elastic net is an extension of logistic regression that combines the ridge and lasso regularization methods. Both methods introduce a penalty on the regression coefficients to reduce model variance and potential for overfitting. Ridge regression shrinks coefficients towards zero, while lasso is able to shrink coefficients exactly to zero allowing for variable selection. Elastic net combines these methods using lambda and alpha tuning parameters. Lambda controls the strength of the penalty while alpha controls the mixture of ridge and lasso. 
+
+  We trained separate models to distinguish healthy controls from individuals with adjustment disorder, alcohol use disorder, bipolar disorder, PTSD, and schizophrenia. Like our logistic regression models, we used 10-fold cross-validation to evaluate model performance. Tuning parameters were selected based on maximizing cross-validated AUC. We also evaluated accuracy, strength, sensitivity, and specificity to better understand the strengths and limits of our models.
+
+Across the five disorders, our demographic only elastic net models had a mean AUC of 89.6%. Adjustment disorder produced the highest AUC at 94.9%, followed by PTSD at 93.42%, schizophrenia at 91.29%, alcohol use disorder at 88.37%, and bipolar disorder at 80.03%. The below chart compares cross-validated AUC of our demographic only models to the AUC reported by Park et al. (2021), which used both EEG measurements and demographic information.
+
+```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
+knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_auc_comparison.png", error = FALSE)
+```
+  As shown in the chart, our demographic only models achieved comparable AUC values to those reported in the paper for multiple disorders. Our adjustment only disorder slightly outperformed the paper's model despite excluding EEG measurements. There were also relatively small differences in AUC for PTSD, schizophrenia, and alcohol use disorder. Bipolar disorder had the largest difference, with our model achieving an AUC of approximately 80% compared to approximately 92% in the paper. This suggests that EEG measurements may provide additional predictive information for bipolar disorder. However, we are unable to
+say this improvement is due exclusively to EEG data. 
+
+  Although our models achieved relatively high AUC values, there were considerable differences between sensitivity and specificity. Our PTSD model correctly classified 94 of the 95 healthy controls, having a specificity of 98.95%. However, the model only correctly classified 30 out of 52 individuals diagnosed with PTSD giving a sensitivity of 57.69%. Despite achieving one of our highest AUC values, the model struggled to correctly identify individuals with PTSD. Schizophrenia demonstrated a better balance between sensitivity and specificity, achieving 83.76% and 85.26%, respectively. These results show the importance of evaluating multiple performance metrics rather than relying exclusively on AUC. 
+
+  Overall, our elastic net results support the importance of establishing demographic only baseline models when evaluating EEG based psychiatric disorder classification. Despite using only 4 predictors, our models achieved comparable discriminatory performance to several of the models presented by Park et al. (2021). While these findings do not establish that EEG measurements lack predictive value, they raise questions regarding how much additional predictive power is provided by EEG data beyond demographic information and IQ. 
+
 ## Multiclass Classification
 
 Next, we moved beyond binary classification models.
