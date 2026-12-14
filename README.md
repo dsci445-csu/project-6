@@ -15,7 +15,7 @@ psychiatric disorders.
 Our primary objective is to establish demographic-only
 baseline models and compare their performance to the results
 reported in the original study. We also explore the
-effectiveness of mulitclass classification.
+effectiveness of multiclass classification.
 
 ## Contributors
 - Nathaniel Enis
@@ -68,11 +68,11 @@ sensitivity, specificity, and confusion matrices.
 
 - `datasets/`: Contains the original, demographic-only,
 training, and testing datasets.
-- `scripts/data_preprocessing/` : Contains scripts used to
+- `scripts/data_preprocessing/`: Contains scripts used to
 prepare the datasets and generate descriptive statistics.
-- `scripts/train-models/` Contains the scripts used to train 
+- `scripts/train-models/`: Contains the scripts used to train 
 and evaluate the machine learning models.
-- `results/` Conatins model performance matrices, confusion
+- `results/`: Contains model performance matrices, confusion
 matrices, and comparison figures.
 - `deliverables/`: Contains the final paper and supporting figures
 
@@ -102,7 +102,7 @@ install.packages(c(
 To reproduce the Python data preprocessing steps, install:
 
 ```bash
-pip install pandas scikt-learn
+pip install pandas scikit-learn
 ```
 
 ## Reproducing the Results
@@ -116,7 +116,7 @@ pip install pandas scikt-learn
 7. Model results can be found in the `results/` directory.
 
 The processed datasets are already included in the repository.
-Theredore, Python preprocessing is not required to reproduce
+Therefore, Python preprocessing is not required to reproduce
 the models.
 
 ## Results
@@ -149,7 +149,7 @@ when evaluating the additional predictive value of EEG data.
 - Limited generalizability to other populations.
 - Lack of independent external validation.
 
-This project is inteded for academic research and is not
+This project is intended for academic research and is not
 intended for clinical diagnosis.
 
 ## Final Paper
@@ -164,7 +164,7 @@ The R Markdown source is located at
 
 ## References
 
-Park et al. (2021). Indentification of Major Psychiatric
+Park et al. (2021). Identification of Major Psychiatric
 Disorders From Resting-State Electroencephalography Using
 a Machine Learning Approach.
 
