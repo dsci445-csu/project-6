@@ -1,141 +1,102 @@
 ---
-title: "Predicting Psychiatric Disorders From Demographic Information"
+title: "The Importance of Baseline Models for EEG-Based Psychiatric Disorder Classification"
 author: "Nathaniel Enis, Sean Jenkins, and Jakob Markusfeld"
 output: pdf_document
 fontsize: 12pt
 geometry: margin=1in
-linestretch: 2
-fontfamily: newtxtext
+fontfamily: lmodern
 header-includes:
   - \setlength{\parindent}{0.5in}
   - \setlength{\parskip}{0pt}
+  - \linespread{2}
   - \usepackage{indentfirst}
   - \usepackage{float}
 ---
 
-
 # Introduction
 
-  There is a growing body of research on the use of ML methods for psychiatric diagnosis.
-The paper "Identification of Major Psychiatric Disorders From Resting-State Electroencephalography Using a Machine Learning Approach" [Park, 2021] establishes a dataset of EEG data from multiple electrode locations on the brain, along with patient demographic information and psychiatric diagnoses.
-The paper reports on various ML models trained on this data, demonstrating impressive accuracy at binary classification problems.
-Our project aims to extend this work in two ways.
-First, we show that models trained using only demographic information can reach similar levels of accuracy as the EEG based models from the paper.
-Next, we attempt to extend beyond binary classification into specific disorder detection.
+There is a growing body of research on the use of ML methods for psychiatric diagnosis. Park, et al. (2021) establishes a dataset of resting-state EEG data with patient demographics, IQ, and psychiatric diagnoses. They report impressive accuracy at binary classification problems across a variety of machine-learning methods.
+
+We aim to extend this work in two ways. First, we show that models trained using only demographic information can reach similar levels of cross validated AUC accuracy as the published EEG based models. We attribute this to class imbalances in the dataset, such as the healthy control group being younger on average. Additionally, we move beyond binary classification into specific disorder detection. However, we find that none of our multi-class models are significantly more effective than a simple majority class classifier.
 
 # The Dataset
 
-  The dataset constructed by Park, et al. (2021) consists of 945 individuals, with columns for age, sex, education, IQ, disorder, and EEG data.
-There are five categories of “main disorders,” and five categories of “specific disorders.” The EEG data consists of 1141 combinations of frequency bands and electrode placement.
-The dataset was built from existing medical records, but it all comes from a single medical center.
-A concern when working with this data is the class imbalances between disorders.
-For example, mood disorders and addictive disorders make up 48% of observations, despite only representing 2 of 5 classes.
+The dataset constructed by Park, et al. (2021) consists of 945 individuals, with columns for age, sex, education, IQ, disorder, and EEG data. There are five categories of “main disorders,” and five categories of “specific disorders.” The EEG data consists of 1141 combinations of resting state frequency bands and electrode placement. The dataset was built from existing medical records from a single Korean medical center. An important feature of this dataset is class imbalances between disorders and demographics. The majority class, mood disorders, make up 28% of all observations. Similarly, the mean age of the healthy control group is younger than all other classes. We argue that failing to account for these differences may lead to overstating the predictive power of EEG data.
 
 # Prior Work and Motivation
 
-  This project is a direct extension of the work of Park et al. (2021).
-In addition to constructing the dataset, the authors compare SVM, random forest, and elastic-net binary classification models trained on the dataset.
-Rather than attempt to classify all disorders, they train separate models to separate each pair of disorder classes.
-In all models, they control for demographic information.
-However, they fit models with and without IQ as a predictor, noting that including it improves results.
-To evaluate the models, they report 10 fold cross-validated AUC.
-Their strongest models separate a specific disorder from a healthy baseline using elastic net, achieving a mean AUC of 87.59% across disorder categories.
-Models trained on other pairs of disorders achieve a mean AUC of 67.8% to 70.5%.
-The authors acknowledge several limitations, such as a lack of an external test set and uncontrolled medications.
-While they acknowledge demographic differences, they do not report demographic only baseline models.
-Additionally, the authors do not attempt to train any multiclass models, sticking to pairwise classification.
-These two gaps are what our project attempts to fill.
+This project is a direct extension of the work of Park et al. (2021). In addition to constructing the dataset, the authors compare SVM, random forest, and elastic-net binary classification models trained on the dataset. Rather than attempt to classify all disorders, they train different models to separate each pair of disorder classes. This is a total of 15 models per architecture. In all models, they control for demographic information. However, they fit models with and without IQ as a predictor, noting that including it improves results. To evaluate the models, they report 10 fold cross-validated AUC.
 
-# Methodology and Results
+Their strongest models separate a specific disorder from a healthy baseline using elastic net, achieving a mean AUC of 87.59% across disorder categories. Models trained on other pairs of disorders achieve a mean AUC of 67.8% to 70.5%.
 
-  For the first part of our project, we train binary classification models on demographic information only, mirroring the methodology of Park, 2021. Our goal is to establish a baseline to use when evaluating both the claims made in the paper, and the performance of our own EEG models.
-First, we train logistic regression models, each with the goal of predicting whether a given observation belongs to a healthy baseline, or a specific class of disorders.
-We evaluate model accuracy using 10-fold cross validated AUC.
-We find that the AUC of these logistic regression models are very close to the models reported in the paper.
-Our models slightly out-perform the papers for adjustment disorder.
-For schizophrenia, PTSD, and Alcohol use disorder, the paper's models slightly outperformed ours.
-Bipolar disorder was the only class where there was a significant difference.
+The authors acknowledge several limitations, such as a lack of an external test set and uncontrolled medications. While they acknowledge demographic differences, they do not report demographic only baseline models. Additionally, the authors do not attempt to train any multiclass models, sticking to pairwise classification. These two gaps are what our project attempts to fill.
 
-```{r logistic-auc, echo=FALSE, out.width="100%", fig.cap="Cross-validated AUC: demographic logistic regression compared with the paper."}
-knitr::include_graphics("../results/demographic_logistic/logistic_paper_auc_comparison.png")
+# Binary Classification, Logistic Regression
+
+We train binary classification models on demographic and IQ information only, mirroring the methodology of Park, 2021. Our goal is to establish a baseline to use when evaluating both the claims made in the paper, and the performance of our own EEG models.
+
+First, we train logistic regression models, each with the goal of predicting whether a given observation belongs to a healthy baseline, or a specific class of disorders. We evaluate model accuracy using 10-fold cross validated AUC. In order for our results to be directly comparable to the paper, we did not set aside a standalone test set. While this is generally bad practice, we believe the decision is justified, as our goal is not to claim that our models can generalize, but rather highlight limitations of existing work.
+
+We find that the AUC of our logistic regression models are very close to the models reported in the paper. Our models slightly out-perform the papers for adjustment disorder. For schizophrenia, PTSD, and Alcohol use disorder, the paper's models slightly outperformed ours. Bipolar disorder was the only class where there was a significant difference.
+
+```{r logistic-comparison, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Cross-validated AUC, sensitivity, and specificity: demographic logistic regression compared with the paper."}
+knitr::include_graphics("images/logistic_paper_auc_comparison.png")
 ```
 
-```{r logistic-confusion, echo=FALSE, out.width="100%", fig.cap="Pooled cross-validated confusion matrices for demographic logistic regression."}
-knitr::include_graphics("../results/demographic_logistic/logistic_confusion_matrices.png")
+# Binary Classification, RandomForest
+
+Next, we trained random forest models using the same four demographic predictors: age, sex, education, and IQ. Similar to logistic regression, we trained five separate binary classification models, each distinguishing a specific psychiatric disorder from healthy controls. Each random forest consisted of 500 decision trees, with two randomly selected predictors considered at each split. We chose random forest because of its ability to capture nonlinear relationships and interactions between predictors.
+
+We evaluated each model using 10-fold stratified cross-validation to maintain approximately the same proportion of disorder cases and healthy controls across folds. Across the five disorders, our random forest models achieved an average AUC of 0.906, with classification accuracy ranging from 80.2% to 89.1. PTSD achieved the highest AUC of 0.949. These results demonstrate that demographic information alone contains a substantial amount of predictive information within this dataset, even without the inclusion of EEG measurements.
+
+```{r rf-auc-comparison, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Cross-validated AUC: demographic random forest compared with the paper."}
+knitr::include_graphics("images/ComparisonAUCsRandomForest.png")
 ```
 
-## Random Forest
-
-Next, we trained random forest models using the same four demographic predictors: age, sex, education, and IQ.
-Similar to logistic regression, we trained five separate binary classification models, each distinguishing a specific psychiatric disorder from healthy controls.
-Each random forest consisted of 500 decision trees, with two randomly selected predictors considered at each split.
-We chose random forest because of its ability to capture nonlinear relationships and interactions between predictors.
-We evaluated each model using 10-fold stratified cross-validation to maintain approximately the same proportion of disorder cases and healthy controls across folds.
-Across the five disorders, our random forest models achieved an average AUC of 0.906, with classification accuracy ranging from 80.2% to 89.1\$.
-PTSD achieved the highest AUC of 0.949.
-These results demonstrate that demographic information alone contains a substantial amount of predictive information within this dataset, even without the inclusion of EEG measurements.
-
-```{r rf-results, echo=FALSE, out.width="70%", fig.pos="H", fig.cap="Cross-validated classification performance of demographic-only random forest models across five psychiatric disorders."}
-knitr::include_graphics("DemographicRandomForestPerformance.png")
-
+```{r rf-sens-spec, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Sensitivity and specificity: demographic random forest compared with the paper."}
+knitr::include_graphics("images/random_forest_paper_sens_spec.png")
 ```
 
-  When comparing our results to those reported by Park et al. (2021), we found that our demographic-only models achieved competitive AUC values.
-In particular, the models for PTSD and schizophrenia performed similarly to those reported in the original paper.
-However, the original paper generally reported higher sensitivity, while our models maintained relatively competitive specificity.
-These findings highlight the importance of establishing demographic-only baselines when evaluating the additional predictive value of EEG data.
-
-```{r rf-auc-comparison, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Cross-validated AUC: demographic random forest compared with the original paper."}
-knitr::include_graphics("ComparisonAUCsRandomForest.png")
-```
-
-```{r rf-sens-spec, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Comparison of sensitivity and specificity between demographic random forest models and the original paper."}
-knitr::include_graphics("random_forest_paper_sens_spec.png")
-
-```
-
-  We also generated confusion matrices using the pooled cross-validation predictions to better understand the classification errors made by our models.
-Across the five disorders, sensitivity was generally lower than specificity, indicating that our models were better at correctly identifying healthy controls than patients with a psychiatric disorder.
-Schizophrenia achieved the highest sensitivity of approximately 88%.
-Although our models demonstrated strong predictive performance, further evaluation using an independent dataset would be necessary to determine whether these results generalize to other populations.
-
-```{r f-confusion, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Pooled cross-validated confusion matrices for demographic random forest."}
-knitr::include_graphics("random_forest_confusion_matrices.png")
-
-
-```
-
-## Elastic Net
+# Binary Classification, ElasticNet
 
 To further investigate the predictive power of demographic information and IQ, we trained five separate binary classification models using elastic net regularization. We chose elastic net because it was the strongest overall performance among statistical learning methods used by Park et al.(2021). However, unlike the models presented in the paper, our models were trained only on age, sex, education, and IQ. Our objective was to determine whether comparable predictive performance could be achieved without including EEG measurements.
 
-  Elastic net is an extension of logistic regression that combines the ridge and lasso regularization methods. Both methods introduce a penalty on the regression coefficients to reduce model variance and potential for overfitting. Ridge regression shrinks coefficients towards zero, while lasso is able to shrink coefficients exactly to zero allowing for variable selection. Elastic net combines these methods using lambda and alpha tuning parameters. Lambda controls the strength of the penalty while alpha controls the mixture of ridge and lasso. 
+Elastic net is an extension of logistic regression that combines the ridge and lasso regularization methods. Both methods introduce a penalty on the regression coefficients to reduce model variance and potential for overfitting. Ridge regression shrinks coefficients towards zero, while lasso is able to shrink coefficients exactly to zero allowing for variable selection. Elastic net combines these methods using lambda and alpha tuning parameters. Lambda controls the strength of the penalty while alpha controls the mixture of ridge and lasso.
 
-  We trained separate models to distinguish healthy controls from individuals with adjustment disorder, alcohol use disorder, bipolar disorder, PTSD, and schizophrenia. Like our logistic regression models, we used 10-fold cross-validation to evaluate model performance. Tuning parameters were selected based on maximizing cross-validated AUC. We also evaluated accuracy, strength, sensitivity, and specificity to better understand the strengths and limits of our models.
+We trained separate models to distinguish healthy controls from individuals with adjustment disorder, alcohol use disorder, bipolar disorder, PTSD, and schizophrenia. Like our logistic regression models, we used 10-fold cross-validation to evaluate model performance. Tuning parameters were selected based on maximizing cross-validated AUC. We also evaluated accuracy, strength, sensitivity, and specificity to better understand the strengths and limits of our models.
 
 Across the five disorders, our demographic only elastic net models had a mean AUC of 89.6%. Adjustment disorder produced the highest AUC at 94.9%, followed by PTSD at 93.42%, schizophrenia at 91.29%, alcohol use disorder at 88.37%, and bipolar disorder at 80.03%. The below chart compares cross-validated AUC of our demographic only models to the AUC reported by Park et al. (2021), which used both EEG measurements and demographic information.
 
-```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_auc_comparison.png", error = FALSE)
+```{r elastic-net-auc, echo=FALSE, out.width="85%", fig.align="center", fig.pos="H", fig.cap="Cross-validated AUC: demographic-only elastic net compared with the paper."}
+knitr::include_graphics("images/elastic_net_paper_auc_comparison.png")
 ```
-  As shown in the chart, our demographic only models achieved comparable AUC values to those reported in the paper for multiple disorders. Our adjustment only disorder slightly outperformed the paper's model despite excluding EEG measurements. There were also relatively small differences in AUC for PTSD, schizophrenia, and alcohol use disorder. Bipolar disorder had the largest difference, with our model achieving an AUC of approximately 80% compared to approximately 92% in the paper. This suggests that EEG measurements may provide additional predictive information for bipolar disorder. However, we are unable to
-say this improvement is due exclusively to EEG data. 
 
-  Although our models achieved relatively high AUC values, there were considerable differences between sensitivity and specificity. Our PTSD model correctly classified 94 of the 95 healthy controls, having a specificity of 98.95%. However, the model only correctly classified 30 out of 52 individuals diagnosed with PTSD giving a sensitivity of 57.69%. Despite achieving one of our highest AUC values, the model struggled to correctly identify individuals with PTSD. Schizophrenia demonstrated a better balance between sensitivity and specificity, achieving 83.76% and 85.26%, respectively. These results show the importance of evaluating multiple performance metrics rather than relying exclusively on AUC. 
+As shown in the chart, our demographic only models achieved comparable AUC values to those reported in the paper for multiple disorders. Our adjustment only disorder slightly outperformed the paper's model despite excluding EEG measurements. There were also relatively small differences in AUC for PTSD, schizophrenia, and alcohol use disorder. Bipolar disorder had the largest difference, with our model achieving an AUC of approximately 80% compared to approximately 92% in the paper. This suggests that EEG measurements may provide additional predictive information for bipolar disorder. However, we are unable to say this improvement is due exclusively to EEG data.
 
-  Overall, our elastic net results support the importance of establishing demographic only baseline models when evaluating EEG based psychiatric disorder classification. Despite using only 4 predictors, our models achieved comparable discriminatory performance to several of the models presented by Park et al. (2021). While these findings do not establish that EEG measurements lack predictive value, they raise questions regarding how much additional predictive power is provided by EEG data beyond demographic information and IQ. 
+Although our models achieved relatively high AUC values, there were considerable differences between sensitivity and specificity. Our PTSD model correctly classified 94 of the 95 healthy controls, having a specificity of 98.95%. However, the model only correctly classified 30 out of 52 individuals diagnosed with PTSD giving a sensitivity of 57.69%. Despite achieving one of our highest AUC values, the model struggled to correctly identify individuals with PTSD. Schizophrenia demonstrated a better balance between sensitivity and specificity, achieving 83.76% and 85.26%, respectively. These results show the importance of evaluating multiple performance metrics rather than relying exclusively on AUC.
 
-## Multiclass Classification
+```{r elastic-net-sens-spec, echo=FALSE, out.width="100%", fig.pos="H", fig.cap="Sensitivity and specificity from pooled cross-validated elastic net predictions compared with the paper."}
+knitr::include_graphics("images/elastic_net_paper_sens_spec.png")
+```
 
-Next, we moved beyond binary classification models.
-Rather than simply separating a healthy baseline from a disorder, we attempt to classify which of five main disorders is associated with an observation.
-We first trained a KNN model and an LDA model on demographic only information.
-We use 10-fold cross validation here as well.
-Our best KNN model achieved only 29.1% accuracy at k=5, which is no better than predicting the majority class.
+Overall, our elastic net results support the importance of establishing demographic only baseline models when evaluating EEG based psychiatric disorder classification. Despite using only 4 predictors, our models achieved comparable discriminatory performance to several of the models presented by Park et al. (2021). While these findings do not establish that EEG measurements lack predictive value, they raise questions regarding how much additional predictive power is provided by EEG data beyond demographic information and IQ.
 
-# Conclusion
+# Multi-Class Model
 
-Our results suggest that demographic information may account for more predictive power in these models than the accrual EEG data, highlighting the importance of reporting appropriate baselines when making claims about model accuracy.
-Additionally, ous
+Rather than simply separating a healthy baseline from a disorder, these models attempt to classify which of five main disorders is associated with an observation. We first trained a KNN model and an LDA model on demographic and IQ information. We use 10-fold cross validation here as well. Our best KNN model achieved only 29.5% mean accuracy at k=5, which is marginally better than predicting the majority class (mood disorders, 28%). Our LDA model performed worse, with a mean 23.5% AUC.
+
+# Conclusions and Future Work
+
+Our results suggest that demographic information and IQ may account for the majority of predictive power in these models, rather than the EEG data. We do not claim that our models can successfully generalize outside of this data-set, or that our results provide evidence of deeper correlations between mental illness and demographics. Rather, our goal is to highlight the importance of reporting appropriate baselines when making claims about model accuracy.
+
+Future work should test models on new data, ideally from different medical centers, and utilize statistical methods to quantify the proportion of variance attributable to demographic information and IQ from the variance attributable to EEG data.
+
+Additionally, we find that our multiclass models have very little predictive power, regardless of whether EEG data is included. This could be a limitation of our methods, or a fundamental property of the data.
 
 # Works Cited
+
+Park SM, Jeong B, Oh DY, Choi C-H, Jung HY, Lee J-Y, Lee D and Choi J-S (2021) Identification of Major Psychiatric Disorders From Resting-State Electroencephalography Using a Machine Learning Approach. Front. Psychiatry 12:707581. doi: 10.3389/fpsyt .2021.707581
+
+Zou, H., & Hastie, T. (2005). Regularization and variable selection via the elastic net. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 67(2), 301–320. https://doi.org/10.1111/j.1467-9868.2005.00503.x
+
+Friedman, J., Hastie, T., & Tibshirani, R. (2010). Regularization paths for generalized linear models via coordinate descent. Journal of Statistical Software, 33(1), 1–22. https://doi.org/10.18637/jss.v033.i01

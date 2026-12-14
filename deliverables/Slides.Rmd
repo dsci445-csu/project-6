@@ -49,7 +49,7 @@ slides > slide img.left-img,
 - Frequency bands from five minutes of resting-state EEG data at 19 electrode locations (1,141 combinations)
 
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics("dataset_overview.png", error = FALSE)
+knitr::include_graphics("images/age_distribution_by_group.png", error = FALSE)
 ```
 
 ## Prior Work: Predicting Psychiatric Disorders with EEG Data
@@ -61,7 +61,7 @@ knitr::include_graphics("dataset_overview.png", error = FALSE)
 
 ##
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
+knitr::include_graphics("images/ParkEtAlResults.png", error = FALSE)
 ```
 
 ## Demographic Baseline: Logistic Regression
@@ -70,17 +70,17 @@ knitr::include_graphics("ParkEtAlResults.png", error = FALSE)
 - Predictors included age, sex, education, and IQ.
 
 ```{r, echo = FALSE, out.extra = 'class="left-img"'}
-knitr::include_graphics("logistic_paper_auc_comparison.png", error = FALSE)
+knitr::include_graphics("images/logistic_paper_auc_comparison.png", error = FALSE)
 ```
 
 ##
 ```{r, echo=FALSE, fig.align="center", out.extra='style="width: 105% !important; height: auto !important;"'}
-knitr::include_graphics("logistic_results_table.png", error = FALSE)
+knitr::include_graphics("images/logistic_results_table.png", error = FALSE)
 ```
 
 ##
 ```{r, echo = FALSE, out.width = "70%", fig.align = "center"}
-knitr::include_graphics("logistic_confusion_matrices.png", error = FALSE)
+knitr::include_graphics("images/logistic_confusion_matrices.png", error = FALSE)
 ```
 
 ## Demographic Binary Classification: Random Forest
@@ -98,7 +98,7 @@ knitr::include_graphics("logistic_confusion_matrices.png", error = FALSE)
 - PTSD achieved the highest AUC (0.949).
 
 ```{r, echo = FALSE, out.extra = 'style="width: 58% !important; height: auto !important;"'}
-knitr::include_graphics("DemographicRandomForestPerformance.png", error = FALSE)
+knitr::include_graphics("images/DemographicRandomForestPerformance.png", error = FALSE)
 ```
 
 ## Random Forest Comparison
@@ -109,15 +109,15 @@ knitr::include_graphics("DemographicRandomForestPerformance.png", error = FALSE)
 
 ```{r, echo=FALSE, fig.show="hold", out.extra='style="width: 50% !important; height: auto !important; display: inline-block !important;"'}
 knitr::include_graphics(c(
-  "random_forest_paper_auc_comparison.png",
-  "random_forest_paper_sens_spec.png"
+  "images/random_forest_paper_auc_comparison.png",
+  "images/random_forest_paper_sens_spec.png"
 ))
 ```
 
 ## Random Forest: Confusion Matrices
 
 ```{r, echo=FALSE, fig.align="center", out.extra='style="width: 60% !important; height: auto !important;"'}
-knitr::include_graphics("random_forest_confusion_matrices.png")
+knitr::include_graphics("images/random_forest_confusion_matrices.png")
 ```
 
 - Most healthy controls were correctly classified.
@@ -145,13 +145,13 @@ knitr::include_graphics("random_forest_confusion_matrices.png")
 ## Elastic Net Confusion Matrices
 
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics("../results/demographic_elastic_net/elastic_net_confusion_matrices.png", error = FALSE)
+knitr::include_graphics("images/elastic_net_confusion_matrices.png", error = FALSE)
 ```
 
 ## Elastic Net Comparison
 
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
-knitr::include_graphics("../results/demographic_elastic_net/elastic_net_paper_auc_comparison.png", error = FALSE)
+knitr::include_graphics("images/elastic_net_paper_auc_comparison.png", error = FALSE)
 ```
 
 ## Demographic Multiclass Models
